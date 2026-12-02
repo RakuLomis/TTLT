@@ -1,0 +1,25 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# IDE & local history
+.vscode/
+.idea/
+.history/
+
+# Datasets, checkpoints, and local outputs
+/data/
+/datasets/
+/outputs/
+/checkpoints/
+/runs/
+*.pt
+*.pth
+*.npz
+*.pcap
+*.pcapng
+
+# Local scratch directories
+/scratch/

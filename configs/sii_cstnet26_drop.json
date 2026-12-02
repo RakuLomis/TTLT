@@ -1,0 +1,34 @@
+{
+  "schema_id": "cstnet26_sii_drop_policy_v1",
+  "input_condition_id": "cstnet26_sii_drop_fair5_v1",
+  "dataset": "cstnet_tls_1.3_rq26_v1",
+  "task": "closed-set classification of 26 website domains",
+  "scope": "IPv4/TCP, offline first five original frames of each capture-scoped TCP connection, in published order before reassembly; train and validation inputs only",
+  "parent_contract_sha256": "bc50478d1b5a1390a96959136621a2413b3490141d313b0416a27dd6689204cc",
+  "parent_common_manifest_sha256": "6033630896cb335c97a105efe489ab4d2aa63c6c1798a1e3cd69e108f999e920",
+  "ptgamoe_reference": "42ce7e314569a26b2488a720a84b0e00215c49e8",
+  "allowed_alpn_bytes": ["h2", "http/1.1"],
+  "drop_tls_extension_types": [0, 35, 41],
+  "allowed_tls_extension_types": [10, 11, 13, 16, 21, 22, 23, 27, 28, 43, 45, 49, 50, 51],
+  "unknown_extensions": "Omit the whole extension for unlisted types (including private values, GREASE, cookie and signed certificate timestamp). This is a conservative policy choice for this dataset. Only well-formed protocol structures of listed types are eligible.",
+  "clear_handshake_allowlist": [1, 2],
+  "payload_policy": "Parse clear ClientHello/ServerHello inside the same prefix and direction. Delete the legacy_session_id length and value, whole server_name, session_ticket and pre_shared_key extensions and the whole ALPN extension if any identifier is outside the public allowlist. Omit other clear handshake messages and unclassifiable or ambiguous payload. Keep opaque TLS application ciphertext without decryption.",
+  "byte_policy": "Excise forbidden ranges including their retransmitted copies, concatenate retained bytes in wire order, then apply the native model budget. Ethernet is excluded. Header, payload and concatenation are model representations; no checksum recalculation, replacement field, deletion marker, offset map or original identity is supplied to the classifier.",
+  "wireshark_forbidden_examples": {
+    "addresses_and_ports": ["eth.src", "eth.dst", "eth.addr", "eth.src.oui", "eth.dst.oui", "ip.src", "ip.dst", "ip.addr", "ip.src_host", "ip.dst_host", "ipv6.src", "ipv6.dst", "tcp.srcport", "tcp.dstport", "tcp.port", "udp.srcport", "udp.dstport"],
+    "checksums_and_derivatives": ["ip.checksum", "ip.checksum.status", "tcp.checksum", "tcp.checksum.status", "tcp.checksum_calculated"],
+    "server_name": ["tls.handshake.extensions_server_name", "tls.handshake.extensions_server_name_type", "tls.handshake.extensions_server_name_len", "tls.handshake.extensions_server_name_list_len"],
+    "resumption": ["tls.handshake.session_id", "tls.handshake.session_id_length", "tls.handshake.identity", "tls.handshake.identity_len", "tls.handshake.session_ticket", "tls.handshake.session_ticket_length"],
+    "certificate_and_names_if_visible": ["tls.handshake.certificate", "x509ce.dNSName", "x509sat.uTF8String", "x509sat.printableString", "x509af.serialNumber", "x509af.subjectPublicKey", "dns.qry.name", "dns.resp.name", "http.host", "http.request.full_uri", "http2.headers.authority", "http3.headers.authority"],
+    "audit_only": ["frame.number", "frame.time_epoch", "tcp.stream", "capture_id", "source_packet_id", "split_group_id", "connection_id", "source_relative_path", "source_sha256", "label", "label_id"]
+  },
+  "generic_tls_fields": "Drop all descendants of a forbidden extension or message before resolving repeated generic fields. Retain type/len of permitted extensions and outer packet, record, handshake and total extensions lengths. May retain aggregate length cues. No dedicated presence bit for forbidden fields.",
+  "transport_policy": "Retain IP ID, TCP sequence/acknowledgement numbers, options and transport timestamps under this direct-identifier rule. Packet identities, capture time and direction are preparation metadata only.",
+  "model_padding": "Only the existing model-native end padding of a retained sequence or absent packet slot is permitted. Never fill the locations of omitted fields or expose their ranges to the model.",
+  "structured_whitelist_source": "Active physical fields from the reference repair-v2 feature plan, minus tls.handshake.session_id_length. Only these field names can be exported. Recompute train support, encoding and graph for the new data before training.",
+  "ptgamoe_candidate_fields": [
+    "ip.dsfield", "ip.dsfield.dscp", "ip.dsfield.ecn", "ip.flags", "ip.flags.df", "ip.flags.mf", "ip.flags.rb", "ip.frag_offset", "ip.hdr_len", "ip.id", "ip.len", "ip.proto", "ip.ttl", "ip.version",
+    "tcp.ack", "tcp.ack_raw", "tcp.flags", "tcp.flags.ack", "tcp.flags.ae", "tcp.flags.cwr", "tcp.flags.ece", "tcp.flags.fin", "tcp.flags.push", "tcp.flags.res", "tcp.flags.reset", "tcp.flags.syn", "tcp.flags.urg", "tcp.hdr_len", "tcp.len", "tcp.option_kind", "tcp.option_len", "tcp.options.sack_le", "tcp.options.sack_re", "tcp.options.timestamp", "tcp.options.timestamp.tsecr", "tcp.options.timestamp.tsval", "tcp.seq", "tcp.seq_raw", "tcp.urgent_pointer", "tcp.window_size", "tcp.window_size_scalefactor", "tcp.window_size_value",
+    "tls.handshake.cipher_suites_length", "tls.handshake.ciphersuite", "tls.handshake.comp_method", "tls.handshake.comp_methods_length", "tls.handshake.extension.len", "tls.handshake.extension.type", "tls.handshake.extensions_alpn_str", "tls.handshake.extensions_length", "tls.handshake.length", "tls.handshake.sig_hash_alg", "tls.handshake.sig_hash_alg_len", "tls.handshake.type", "tls.handshake.version", "tls.record.content_type", "tls.record.length", "tls.record.version"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_id": "cipherspectrum_physical_drop_native_v1",
+  "dataset": "cipherspectrum_parent41_v1",
+  "task": "41-class closed-set encrypted TCP connection classification",
+  "source_corpus_sha256": "59104516b3eaaf30079253cb37454d32c49caa7b936d60b94bcd5ae39981a340",
+  "normative_field_list": "cstnet26_drop_v1.json",
+  "normative_field_policy_sha256": "21b1124ef868b09c35e223eb44fc64e585f2af3ccded33832b78afaf8d4d6ab9",
+  "representation": "physical field removal followed by model-native caps and padding",
+  "windows": [
+    3,
+    5,
+    10,
+    50,
+    72
+  ],
+  "scope": "Each original packet window is selected on the capture-scoped connection in frame order before independent TLS reassembly and field removal. Keep all eligible short flows. Never supply metadata joins, group, original endpoint, absolute time, capture name or raw sanitized offsets to the model. Training/validation first; frozen test only after all main checkpoints are selected. Raw byte field families and Wireshark mapping are inherited from the pinned field policy.",
+  "clear_payload_fallback": "Use the same conservative unknown/ambiguous TLS fallback as the field policy. Observed full-source labels/domain literals are audit-only."
+}
